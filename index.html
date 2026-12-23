@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIT Chennai Travel Buddies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top">
+<header class="bar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 20h16M9 20l2-7h10l2 7M12 24v-4m8 4v-4" stroke="var(--sign)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Travel Buddies<small>VIT Chennai</small></span>
+  </div>
+  <div id="userchip" hidden><span id="who"></span><button id="signout" class="ghost">Sign out</button></div>
+</header>
+
+<section class="hero"><div class="herogrid">
+    <div class="pitch">
+      <span class="tag">Made for VIT Chennai students</span>
+      <h1>Travel Together. Pay Less.</h1>
+      <p>Split a cab to the station or airport, or find someone on your train or flight. Post your trip and see who matches.</p>
+      <div id="gate">
+        <button class="cta" id="signin">Sign in with your VIT email</button>
+        <p id="gateMsg" class="hint">Only @vitstudent.ac.in accounts can see and post trips.</p>
+      </div>
+      <div id="heroActions" hidden>
+        <button class="cta" id="openPost">Post my trip</button>
+        <p class="hint">Takes about a minute. Your WhatsApp number is only shown to VIT students.</p>
+      </div>
+    </div>
+    <aside class="board" aria-label="Popular destinations">
+      <h2>Find your travel buddy!</h2>
+      <div id="boardRows"><p class="boardempty">Sign in to see which stations, airports and cities are most popular right now.</p></div>
+    </aside>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="1030" cy="34" r="20" fill="#FFF3C4"/>
+    <g fill="#FFF3C4" opacity=".8"><ellipse cx="180" cy="30" rx="46" ry="10"/><ellipse cx="215" cy="22" rx="30" ry="9"/><ellipse cx="640" cy="44" rx="52" ry="10"/><ellipse cx="676" cy="36" rx="30" ry="9"/></g>
+    <path d="M0 96 Q150 30 330 84 T650 76 T960 84 T1200 62 V130 H0Z" fill="#F2AE12"/>
+    <path d="M0 112 Q220 70 430 106 T830 100 T1200 94 V130 H0Z" fill="#E09506"/>
+    <rect x="0" y="118" width="1200" height="12" fill="#10233E"/>
+    <g stroke="#FFC531" stroke-width="2" opacity=".5"><path d="M0 124h1200" stroke-dasharray="14 12"/></g>
+    <g class="train">
+      <rect x="0" y="82" width="96" height="36" rx="8" fill="#10233E"/><path d="M96 82h14l10 14v22H96z" fill="#10233E"/><rect x="14" y="70" width="26" height="14" rx="3" fill="#10233E"/><rect x="58" y="90" width="22" height="12" rx="3" fill="#FFC531"/>
+      <g fill="#2E5BFF"><rect x="-290" y="82" width="86" height="36" rx="7"/><rect x="-196" y="82" width="86" height="36" rx="7"/><rect x="-102" y="82" width="86" height="36" rx="7"/></g>
+      <g fill="#FFC531"><rect x="-290" y="108" width="86" height="4"/><rect x="-196" y="108" width="86" height="4"/><rect x="-102" y="108" width="86" height="4"/></g>
+      <g fill="#fff"><rect x="-280" y="90" width="14" height="12" rx="2"/><rect x="-258" y="90" width="14" height="12" rx="2"/><rect x="-236" y="90" width="14" height="12" rx="2"/><rect x="-186" y="90" width="14" height="12" rx="2"/><rect x="-164" y="90" width="14" height="12" rx="2"/><rect x="-142" y="90" width="14" height="12" rx="2"/><rect x="-92" y="90" width="14" height="12" rx="2"/><rect x="-70" y="90" width="14" height="12" rx="2"/><rect x="-48" y="90" width="14" height="12" rx="2"/></g>
+      <g fill="#10233E" stroke="#FFC531" stroke-width="2"><circle cx="16" cy="119" r="6"/><circle cx="52" cy="119" r="6"/><circle cx="92" cy="119" r="6"/><circle cx="-268" cy="119" r="5"/><circle cx="-226" cy="119" r="5"/><circle cx="-174" cy="119" r="5"/><circle cx="-132" cy="119" r="5"/><circle cx="-80" cy="119" r="5"/><circle cx="-38" cy="119" r="5"/></g>
+    </g>
+  </svg>
+</section>
+</div>
+
+<main>
+  
+
+  <div id="app" hidden>
+    <section id="matchbox" class="matchbox" hidden>
+      <h2>People who can go with you</h2>
+      <div id="matches"></div>
+    </section>
+
+    <section class="trips">
+      <h2 class="sec">Trips on the board <span id="tripCount" class="count"></span></h2>
+      <div class="tools">
+        <div class="pills" id="fdir" role="group" aria-label="Direction">
+          <button type="button" data-f="" class="on">All trips</button>
+          <button type="button" data-f="leaving"><i class="dot out"></i>Leaving VIT</button>
+          <button type="button" data-f="returning"><i class="dot back"></i>Returning to VIT</button>
+        </div>
+        <div class="pills" id="fkind" role="group" aria-label="Type">
+          
+          <button type="button" data-k="cab">Cab sharing</button>
+          <button type="button" data-k="buddy">Train / flight</button>
+        </div>
+        <div class="find">
+          <input id="q" type="search" placeholder="Search a city, station or name" aria-label="Search">
+          <input id="fdate" type="date" aria-label="Filter by date">
+        </div>
+      </div>
+      <div id="status" class="hint"></div>
+      <div id="list"></div>
+    </section>
+    <p class="safe">Meet at public places like the station or the campus gate, and share only what you’re comfortable with.</p>
+  </div>
+</main>
+
+<button id="fab" class="cta fab" hidden>Post my trip</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="sheet">
+  <div class="sheet">
+    <div class="sheethead">
+      <h2>Post your trip</h2>
+      <button type="button" id="closeSheet" class="ghost" aria-label="Close">Close</button>
+    </div>
+
+    <div class="field">
+      <span class="lab">Which way are you going?</span>
+      <div class="dirs" id="dirpick">
+        <button type="button" data-d="leaving" class="on"><b>Leaving VIT</b><small>Going home</small></button>
+        <button type="button" data-d="returning"><b>Returning to VIT</b><small>Coming back</small></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="lab" for="date">Travel date</label>
+      <input id="date" type="date">
+    </div>
+
+    <div class="field">
+      <span class="lab">What do you need?</span>
+      <div class="needs">
+        <label class="need"><input type="checkbox" id="wantsCab"><span><b>Share a cab</b><small id="cabLbl">From VIT to the station or airport</small></span></label>
+        <label class="need"><input type="checkbox" id="wantsBuddy"><span><b>Travel with someone</b><small>Same train, flight or bus</small></span></label>
+      </div>
+    </div>
+
+    <div class="reveal" id="cabSect" hidden>
+      <div class="two">
+        <div class="field"><label class="lab" id="cabPtLbl" for="cabSel">Drop point</label>
+          <select id="cabSel"></select>
+          <input id="cabPoint" maxlength="40" placeholder="Type the place" hidden></div>
+        <div class="field"><label class="lab" id="cabTimeLbl" for="cabTime">Time you leave VIT</label>
+          <input id="cabTime" type="time"></div>
+      </div>
+      <div class="field"><label class="lab" for="cabFlex">How flexible is your time?</label>
+        <select id="cabFlex"><option value="30">Within 30 minutes</option><option value="60" selected>Within 1 hour</option><option value="120">Within 2 hours</option><option value="1440">Any time that day</option></select>
+        <small class="hint">You’ll match with people whose time is close enough for both of you.</small></div>
+    </div>
+
+    <div class="reveal" id="buddySect" hidden>
+      <div class="two">
+        <div class="field"><label class="lab" id="placeLbl" for="place">Going to</label>
+          <input id="place" maxlength="40" placeholder="Coimbatore"></div>
+        <div class="field"><label class="lab" for="mode">How</label>
+          <select id="mode"><option>Train</option><option>Flight</option><option>Bus</option></select></div>
+      </div>
+      <div class="field"><label class="lab" for="depTime">Departure time (optional)</label>
+        <input id="depTime" type="time"></div>
+      <div class="field"><label class="lab" for="detail">Train name or number, flight number</label>
+        <input id="detail" maxlength="40" placeholder="12675 or 6E 5301">
+        <small class="hint">Add this and people on the exact same train or flight will match with you.</small></div>
+    </div>
+
+    <div class="two">
+      <div class="field"><label class="lab" for="name">Your name</label><input id="name" maxlength="40"></div>
+      <div class="field"><label class="lab" for="contact">WhatsApp number</label><input id="contact" maxlength="40" inputmode="tel" placeholder="98xxxxxxxx"></div>
+    </div>
+    <div class="field"><label class="lab" for="note">Anything else? (optional)</label>
+      <input id="note" maxlength="120" placeholder="We are two, room for one more in the cab"></div>
+
+    <div id="preview" class="preview" hidden></div>
+    <div class="sheetfoot">
+      <span id="msg" class="err"></span>
+      <button class="cta" id="post">Post trip</button>
+    </div>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
